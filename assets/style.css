@@ -125,12 +125,13 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-block:1rem 1.8rem}
 .site-footer .small{color:var(--sand);margin:0 0 .3rem}
 
+@media (max-width:80rem){.hero-photo{width:84%;object-position:74% 45%;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%);mask-image:linear-gradient(to right,transparent,#000 6%)}}
 @media (max-width:62rem){
   .wrap{width:calc(100% - 2.5rem)}
   .site-header .wrap{padding-block:.9rem .5rem}
   .site-header.over{position:static;background:var(--studio)}
   nav{gap:0 1.2rem}
-  .hero-photo{position:static;width:100%;height:auto;aspect-ratio:3/2;object-position:78% 60%}
+  .hero-photo{-webkit-mask-image:none;mask-image:none;position:static;width:100%;height:auto;aspect-ratio:3/2;object-position:78% 60%}
   .hero{display:flex;flex-direction:column-reverse}
   .hero .wrap{display:contents}
   .hero-text{order:3;padding:1.5rem 1.25rem .5rem;max-width:none}
