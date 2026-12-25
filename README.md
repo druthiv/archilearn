@@ -26,8 +26,8 @@ After that, just sign in and open the project.
 
 | In the editor | What it changes |
 |---|---|
-| Home page | Headline, introduction, photo or logo, and the order of the sections |
-| Design | Background colour, link colour, fonts and text size |
+| Home page | Headline, main picture, the small box over it, picture cards, and the order of the sections |
+| Design | The six brand colours, fonts and text size |
 | Articles | Add, edit, hide or delete articles |
 | News | The short dated updates on the home page |
 | Materials | The entries in the materials guide |
@@ -49,7 +49,7 @@ After that, just sign in and open the project.
 
 **Add a page:** click **Extra pages**, then **New entry**.
 
-**Change colours or fonts:** click **Design**. Light backgrounds work best, with a strong colour for links.
+**Change colours or fonts:** click **Design**. Keep the background very light, and the text and button colours dark. Your brand kit is: background `#fdffe8`, text `#3f2d14`, buttons `#784f24`, green `#c9d29e`, tan `#ae875d`, sand `#dfc4a8`, with Fraunces for headings and Wix Madefor for text.
 
 **Reorder the home page:** click **Home page** and drag the items under **Sections on the home page**. Remove one to hide it.
 
@@ -91,6 +91,8 @@ This part needs a paid Claude plan. Everything else on this page doesn't.
 | A | `@` | `185.199.111.153` |
 | CNAME | `www` | `druthiv.github.io` |
 
+   Once this is done, visitors to the old github.io address are sent to your new one.
+
 4. Wait up to 24 hours. Then tick **Enforce HTTPS** in GitHub's Pages settings.
 
 If these numbers stop working, check [GitHub's current list](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
@@ -109,4 +111,4 @@ If these numbers stop working, check [GitHub's current list](https://docs.github
 - **Keep private things out.** The repository is public, including old versions and hidden articles.
 - **If ArchiLearn starts selling online,** move to another host such as Cloudflare Pages. GitHub Pages isn't meant for online shops. Cloudflare has [a guide for moving a site like this](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/).
 
-The layout follows the style of [al-folio](https://github.com/alshedivat/al-folio), an open source theme for academics. The fonts are free to use; their licences are in `assets/fonts`.
+The material pictures were made for this site. The fonts are free to use; their licences are in `assets/fonts`.

@@ -11,5 +11,6 @@ sources:
     link: https://ospcboard.odisha.gov.in/wp-content/uploads/2019/05/Guidelines-for-Fly-Ash-Bricks.pdf
   - name: World Bank
     link: https://worldbank.org/en/news/feature/2012/12/01/fly-ash-bricks-reduce-emissions
+image: /assets/images/fly-ash-bricks.jpg
 ---
 Made from the ash left behind by coal power plants, bound with lime or cement. They use up a waste product and leave farm topsoil where it is.

@@ -2,39 +2,74 @@
 layout: default
 ---
 {% assign home = site.data.home %}
-<div class="wrap page">
-  <h1>{{ home.headline }}</h1>
-  <div class="intro">
-    {% if home.photo and home.photo != "" %}<figure class="photo"><img src="{{ home.photo | relative_url }}" alt="{{ home.photo_caption | escape }}">{% if home.photo_caption != "" %}<figcaption>{{ home.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
-    {% assign intro = home.intro | markdownify %}{% include text.html html=intro %}
+<section class="hero">
+  {% if home.photo and home.photo != "" %}<img class="hero-photo" src="{{ home.photo | relative_url }}" alt="{{ home.photo_caption | escape }}" fetchpriority="high">{% endif %}
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>{{ home.headline }}</h1>
+      {% assign intro = home.intro | markdownify %}{% include text.html html=intro %}
+      <p class="buttons"><a class="button" href="{{ '/materials/' | relative_url }}">Find a material</a> <a class="button second" href="{{ '/about/' | relative_url }}">About us</a></p>
+    </div>
+    {% if home.feature.title and home.feature.title != "" %}
+    <aside class="feature">
+      {% if home.feature.image and home.feature.image != "" %}<img src="{{ home.feature.image | relative_url }}" alt="">{% endif %}
+      <div>
+        <h2>{{ home.feature.title }}</h2>
+        <p><span>{{ home.feature.note }}</span> <a href="{% if home.feature.link contains '://' %}{{ home.feature.link }}{% else %}{{ home.feature.link | relative_url }}{% endif %}">{{ home.feature.link_text }}</a></p>
+      </div>
+    </aside>
+    {% endif %}
   </div>
+</section>
 
-  {% for s in home.sections %}
-  {% if s.section == "river" %}{% include river.html %}{% endif %}
-
-  {% if s.section == "news" and site.news.size > 0 %}
-  <h2>news</h2>
-  <table class="rows">
+{% for s in home.sections %}
+{% case s.section %}
+{% when "materials" %}
+<section class="block wrap">
+  <header class="center">
+    <h2>{{ home.range_title }}</h2>
+    <p>{{ home.range_text }}</p>
+  </header>
+  <div class="range">
+    {% for r in home.range %}
+    <a href="{% if r.link contains '://' %}{{ r.link }}{% else %}{{ r.link | relative_url }}{% endif %}"><img src="{{ r.image | relative_url }}" alt="" loading="lazy"><span>{{ r.label }}</span></a>
+    {% endfor %}
+  </div>
+</section>
+{% when "river" %}
+<section class="block band">
+  <div class="wrap split">
+    <div>
+      <h2>{{ home.river_title }}</h2>
+      {% assign t = home.river_text | markdownify %}{% include text.html html=t %}
+    </div>
+    {% include river.html %}
+  </div>
+</section>
+{% when "articles" %}
+<section class="block wrap">
+  <header class="center"><h2>Latest articles</h2></header>
+  {% include article-list.html posts=site.posts limit=3 %}
+</section>
+{% when "news" %}
+{% if site.news.size > 0 %}
+<section class="block wrap">
+  <header class="center"><h2>News</h2></header>
+  <dl class="news">
   {% assign news = site.news | sort: "date" | reverse %}
   {% for n in news limit: 5 %}
-    <tr><th scope="row">{{ n.date | date: "%b %d, %Y" }}</th><td>{% assign t = n.content | markdownify %}{% include text.html html=t %}</td></tr>
+    <dt>{{ n.date | date: "%-d %B %Y" }}</dt><dd>{% assign t = n.content | markdownify %}{% include text.html html=t %}</dd>
   {% endfor %}
-  </table>
-  {% endif %}
-
-  {% if s.section == "articles" %}
-  <h2><a href="{{ '/articles/' | relative_url }}">latest articles</a></h2>
-  {% include article-list.html posts=site.posts limit=3 %}
-  {% endif %}
-
-  {% if s.section == "materials" %}
-  <h2><a href="{{ '/materials/' | relative_url }}">materials guide</a></h2>
-  <table class="rows">
-  {% assign items = site.materials | sort: "order" %}
-  {% for m in items %}
-    <tr><th scope="row">{{ m.title }}</th><td>Replaces {{ m.replaces }}</td></tr>
-  {% endfor %}
-  </table>
-  {% endif %}
-  {% endfor %}
-</div>
+  </dl>
+</section>
+{% endif %}
+{% when "suppliers" %}
+<section class="block tan">
+  <div class="wrap center">
+    <h2>Ready to buy?</h2>
+    <p>Find suppliers, and learn how to check one before you pay.</p>
+    <p><a class="button" href="{{ '/where-to-buy/' | relative_url }}">Where to buy</a></p>
+  </div>
+</section>
+{% endcase %}
+{% endfor %}

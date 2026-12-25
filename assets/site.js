@@ -19,7 +19,7 @@
     get('ground').setAttribute('points', [-1200, table, left(river), river, 430, 360, 770, 360, right(river), river, 2400, table, 2400, 550, -1200, 550].join(' '));
     get('well').setAttribute('y', Math.min(table, 320));
     get('well').setAttribute('height', Math.max(0, 320 - table));
-    var c = [[85, 122, 46], [168, 134, 74]];
+    var c = [[133, 147, 78], [174, 135, 93]];
     var mix = c[0].map(function (v, i) { return Math.round(v + (c[1][i] - v) * t); });
     document.querySelectorAll('#trees circle').forEach(function (n) { n.style.fill = 'rgb(' + mix + ')'; });
     var text = notes[t < .15 ? 0 : t < .5 ? 1 : t < .84 ? 2 : 3];
@@ -44,17 +44,4 @@
   }
   buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.for); }); });
   show(new URLSearchParams(location.search).get('for') || 'all');
-})();
-
-// Light and dark button
-(function () {
-  var button = document.getElementById('theme');
-  if (!button) return;
-  button.hidden = false;
-  button.addEventListener('click', function () {
-    var root = document.documentElement;
-    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme = dark ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-  });
 })();

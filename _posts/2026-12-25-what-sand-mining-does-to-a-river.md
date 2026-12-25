@@ -2,6 +2,7 @@
 title: "What sand mining does to a river"
 date: 2026-12-25
 summary: "Take the sand from a riverbed and the damage reaches wells, bridges and farms."
+cover: /assets/images/river-dry.jpg
 ---
 
 Sand looks like something a river has plenty of. But the bed is part of how a river works, and it refills slowly.

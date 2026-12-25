@@ -9,5 +9,6 @@ ask: Which recycling plant it came from, and a test report against IS 383:2016.
 sources:
   - name: Down To Earth
     link: https://www.downtoearth.org.in/waste/cd-waste-rules-2025-welcome-move-but-codes-need-an-update-now-more-than-ever
+image: /assets/images/recycled-aggregate.jpg
 ---
 Old concrete from demolished buildings, crushed, cleaned and sorted by size. It keeps rubble out of dumps and lakes, and replaces part of the fresh sand and stone in a mix.

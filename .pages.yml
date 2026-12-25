@@ -14,8 +14,31 @@ content:
     fields:
       - { name: headline, label: Headline, type: string, required: true }
       - { name: intro, label: Introduction, type: rich-text }
-      - { name: photo, label: Photo or logo, type: image, description: Optional. Appears to the right of the introduction. }
-      - { name: photo_caption, label: What the photo shows, type: string }
+      - { name: photo, label: Main picture, type: image, description: Works best as a wide picture with the subject on the right. }
+      - { name: photo_caption, label: What the picture shows, type: string }
+      - name: feature
+        label: Small box over the picture
+        description: Clear the title to hide the box.
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: note, label: Short note, type: string }
+          - { name: image, label: Picture, type: image }
+          - { name: link_text, label: Link text, type: string }
+          - { name: link, label: Link, type: string }
+      - { name: range_title, label: Materials section title, type: string }
+      - { name: range_text, label: Materials section text, type: string }
+      - name: range
+        label: Picture cards
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{label}' }
+        fields:
+          - { name: label, label: Text on the card, type: string, required: true }
+          - { name: image, label: Picture, type: image, required: true }
+          - { name: link, label: Link, type: string, required: true }
+      - { name: river_title, label: River section title, type: string }
+      - { name: river_text, label: River section text, type: rich-text }
       - name: sections
         label: Sections on the home page
         description: Drag to change the order. Remove one to hide it, or add it back.
@@ -32,30 +55,37 @@ content:
                 - { value: river, label: River picture }
                 - { value: news, label: News }
                 - { value: articles, label: Latest articles }
-                - { value: materials, label: Materials list }
+                - { value: materials, label: Materials picture cards }
+                - { value: suppliers, label: Where to buy banner }
   - name: design
     label: Design
     type: file
     path: _data/design.yml
     fields:
-      - { name: background, label: Background colour, type: color, description: Very light colours work best. The text turns light or dark by itself. }
-      - { name: accent, label: Colour of links and buttons, type: color, description: Pick a strong colour that stands out from the background. }
+      - { name: background, label: Background, type: color, description: Keep this very light so the dark text stays readable. }
+      - { name: dark, label: Text and footer, type: color, description: Keep this very dark. }
+      - { name: accent, label: Buttons and links, type: color, description: Keep this fairly dark. }
+      - { name: green, label: Green sections, type: color }
+      - { name: tan, label: Lines and small details, type: color }
+      - { name: sand, label: Sand-coloured sections, type: color }
       - name: heading_font
         label: Heading font
         type: select
         required: true
         options:
           values:
-            - { value: fraunces, label: 'Fraunces (classic, like now)' }
+            - { value: fraunces, label: Fraunces (your brand font) }
             - { value: anek, label: Anek Latin (bold and modern) }
             - { value: inter, label: Inter (plain and simple) }
+            - { value: madefor, label: Wix Madefor (same as the text) }
       - name: text_font
         label: Text font
         type: select
         required: true
         options:
           values:
-            - { value: inter, label: Inter (like now) }
+            - { value: madefor, label: Wix Madefor (your brand font) }
+            - { value: inter, label: Inter (plain and simple) }
             - { value: mukta, label: Mukta (softer and rounder) }
       - name: text_size
         label: Text size
@@ -116,6 +146,7 @@ content:
             - { value: concrete, label: Concrete }
             - { value: walls, label: Walls }
             - { value: plaster, label: Plaster and mortar }
+      - { name: image, label: Picture, type: image }
       - { name: replaces, label: Replaces, type: string, required: true }
       - { name: body, label: What it is, type: rich-text }
       - { name: good_for, label: Good for, type: text, required: true }

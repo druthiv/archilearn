@@ -1,8 +1,8 @@
-<meta charset="utf-8">
+{% assign d = site.data.design %}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="theme-color" content="{{ d.background }}">
 <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% assign d = site.data.design %}<style>:root{--accent-pick:{{ d.accent | default: '#2f6b3c' }};--bg-pick:{{ d.background | default: '#f9faf6' }};--head:{% case d.heading_font %}{% when 'anek' %}"Anek Latin"{% when 'inter' %}Inter{% else %}Fraunces{% endcase %},"Noto Sans",sans-serif;--text:{% if d.text_font == 'mukta' %}Mukta{% else %}Inter{% endif %},"Noto Sans",system-ui,sans-serif;--size:{% case d.text_size %}{% when 'small' %}1rem{% when 'large' %}1.2rem{% else %}1.0625rem{% endcase %}}</style>
+<style>:root{--bg:{{ d.background | default: '#fdffe8' }};--ink:{{ d.dark | default: '#3f2d14' }};--accent:{{ d.accent | default: '#784f24' }};--green:{{ d.green | default: '#c9d29e' }};--tan:{{ d.tan | default: '#ae875d' }};--sand:{{ d.sand | default: '#dfc4a8' }};--head:{% case d.heading_font %}{% when 'anek' %}"Anek Latin"{% when 'inter' %}Inter{% when 'madefor' %}"Wix Madefor Display"{% else %}Fraunces{% endcase %},"Noto Sans",serif;--text:{% case d.text_font %}{% when 'mukta' %}Mukta{% when 'inter' %}Inter{% else %}"Wix Madefor Display"{% endcase %},"Noto Sans",system-ui,sans-serif;--size:{% case d.text_size %}{% when 'small' %}1rem{% when 'large' %}1.2rem{% else %}1.0625rem{% endcase %}}</style>
 {% seo %}
 {% feed_meta %}

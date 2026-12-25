@@ -1,8 +1,12 @@
-<table class="rows">
+<div class="articles">
 {% for post in include.posts limit: include.limit %}
-  <tr>
-    <th scope="row"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time></th>
-    <td><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if include.summary %}<br>{{ post.summary }}{% endif %}</td>
-  </tr>
+  <article>
+    {% if post.cover and post.cover != "" %}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+    <div>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.summary }}</p>
+      <p class="small"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time></p>
+    </div>
+  </article>
 {% endfor %}
-</table>
+</div>

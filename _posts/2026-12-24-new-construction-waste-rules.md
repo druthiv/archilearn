@@ -2,6 +2,7 @@
 title: "India's new construction waste rules, in plain words"
 date: 2026-12-24
 summary: "Since April 2026, large projects must recycle their rubble and use recycled material."
+cover: /assets/images/recycled-aggregate.jpg
 ---
 
 India replaced its 2016 construction waste rules with the Environment (Construction and Demolition) Waste Management Rules, 2025. They [took effect on 1 April 2026](https://www.scconline.com/blog/post/2025/04/12/moef-noties-waste-management-rules-legal-news/).

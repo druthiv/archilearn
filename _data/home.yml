@@ -1,12 +1,31 @@
 headline: Build without emptying the river
-intro: |-
-  ArchiLearn helps builders and homeowners in India use less river sand, waste less and choose better materials.
-
-  The world uses about [50 billion tonnes of sand and gravel a year](https://www.unep.org/en/news-and-stories/story/problem-our-dwindling-sand-reserves), and only water is used more. Too much of it is dug illegally from riverbeds. Move the slider to see what that does, then look through the [materials guide](/materials/) for what to use instead.
-photo: ""
-photo_caption: ""
+intro: ArchiLearn helps builders and homeowners in India use less river sand, waste less and choose better materials.
+photo: /assets/images/hero.jpg
+photo_caption: A pile of manufactured sand beside a stack of building blocks
+feature:
+  title: What sand mining does to a river
+  note: New article
+  image: /assets/images/river-dry.jpg
+  link_text: Read now
+  link: /articles/what-sand-mining-does-to-a-river/
+range_title: The materials
+range_text: Better choices for concrete, walls and plaster.
+range:
+  - label: See concrete
+    image: /assets/images/recycled-aggregate.jpg
+    link: /materials/?for=concrete
+  - label: See walls
+    image: /assets/images/aac-blocks.jpg
+    link: /materials/?for=walls
+  - label: See plaster
+    image: /assets/images/m-sand.jpg
+    link: /materials/?for=plaster
+river_title: What happens when the sand goes
+river_text: |-
+  The world uses about [50 billion tonnes of sand and gravel a year](https://www.unep.org/en/news-and-stories/story/problem-our-dwindling-sand-reserves), and only water is used more. Too much of it is dug illegally from riverbeds. Move the slider to see what that does.
 sections:
-  - section: river
-  - section: news
-  - section: articles
   - section: materials
+  - section: river
+  - section: articles
+  - section: news
+  - section: suppliers

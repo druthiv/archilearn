@@ -1,13 +1,17 @@
 {% assign s = site.data.settings %}
-<div class="wrap social">
-  {% if s.contact_email != "" and s.contact_email %}<a href="mailto:{{ s.contact_email }}">Email</a>{% endif %}
-  {% if s.instagram != "" and s.instagram %}<a href="{{ s.instagram }}">Instagram</a>{% endif %}
-  {% if s.linkedin != "" and s.linkedin %}<a href="{{ s.linkedin }}">LinkedIn</a>{% endif %}
-  <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
-</div>
 <footer class="site-footer">
   <div class="wrap">
-    <p>General information, not engineering advice. Ask a qualified engineer before changing a structural material.</p>
-    <p>© Copyright {{ site.time | date: "%Y" }} {{ site.title }}. Powered by <a href="https://jekyllrb.com/">Jekyll</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>. Last updated: {{ site.time | date: "%B %-d, %Y" }}.</p>
+    <p class="brand">{{ site.title }}</p>
+    <p class="links">
+      <a href="{{ '/materials/' | relative_url }}">Materials</a>
+      <a href="{{ '/where-to-buy/' | relative_url }}">Where to buy</a>
+      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      {% if s.contact_email and s.contact_email != "" %}<a href="mailto:{{ s.contact_email }}">Email</a>{% endif %}
+      {% if s.instagram and s.instagram != "" %}<a href="{{ s.instagram }}">Instagram</a>{% endif %}
+      {% if s.linkedin and s.linkedin != "" %}<a href="{{ s.linkedin }}">LinkedIn</a>{% endif %}
+    </p>
+    <p class="small">General information, not engineering advice. Ask a qualified engineer before changing a structural material.</p>
+    <p class="small">© {{ site.time | date: "%Y" }} {{ site.title }}. Last updated {{ site.time | date: "%-d %B %Y" }}.</p>
   </div>
 </footer>

@@ -27,7 +27,7 @@ built_in: true
       {% if s.phone and s.phone != "" %}<dt>Phone</dt><dd><a href="tel:{{ s.phone | remove: ' ' | remove: '-' }}">{{ s.phone }}</a></dd>{% endif %}
       {% if s.website contains "http" %}<dt>Website</dt><dd><a href="{{ s.website }}" rel="nofollow">{{ s.website | remove: 'https://' | remove: 'http://' }}</a></dd>{% endif %}
       <dt>Test report</dt><dd>{% if s.test_report %}Seen by ArchiLearn{% else %}Not seen yet, so ask for one{% endif %}</dd>
-      <dt>Last checked</dt><dd>{{ s.checked | date: "%B %-d, %Y" }}</dd>
+      <dt>Last checked</dt><dd>{{ s.checked | date: "%-d %B %Y" }}</dd>
     </dl>
   </div>
 </article>
@@ -37,7 +37,7 @@ built_in: true
 <p>We're still checking suppliers, so there are none listed yet. If you sell one of these materials, or know someone who does, <a href="{{ '/contact/' | relative_url }}">tell us</a>.</p>
 {% endif %}
 
-<div class="prose">
+<div class="prose mid">
 <h2>Check a supplier before you buy</h2>
 <ol>
   <li><strong>Ask for a recent test report</strong> against the Indian Standard named in our <a href="{{ '/materials/' | relative_url }}">materials guide</a>.</li>

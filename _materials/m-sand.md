@@ -11,5 +11,6 @@ sources:
     link: https://www.downtoearth.org.in/environment/karnataka-sacrifices-stones-to-conserve-river-sand-42225
   - name: Bureau of Indian Standards
     link: https://www.bis.gov.in/wp-content/uploads/2022/04/Handout-on-Building-Materials_compressed.pdf
+image: /assets/images/m-sand.jpg
 ---
 Hard rock such as granite, crushed to the size of sand, then washed and graded. It takes the pressure off rivers, though the rock still has to be quarried somewhere.

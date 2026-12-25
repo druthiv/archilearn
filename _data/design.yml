@@ -1,5 +1,9 @@
-background: "#f9faf6"
-accent: "#2f6b3c"
+background: "#fdffe8"
+dark: "#3f2d14"
+accent: "#784f24"
+green: "#c9d29e"
+tan: "#ae875d"
+sand: "#dfc4a8"
 heading_font: fraunces
-text_font: inter
+text_font: madefor
 text_size: normal

@@ -9,5 +9,6 @@ ask: How much cement or lime was added, and a strength test on wet blocks as wel
 sources:
   - name: Auroville Earth Institute
     link: https://earth-auroville.com/compressed_stabilised_earth_block_en.php
+image: /assets/images/earth-blocks.jpg
 ---
 Damp soil pressed into blocks with around 5% cement, then cured instead of fired. Skipping the kiln means they take far less energy to make than country fired bricks.

@@ -14,7 +14,9 @@ built_in: true
 <div class="materials">
 {% assign items = site.materials | sort: "order" %}
 {% for m in items %}
-<article class="material" data-for="{{ m.for | join: ' ' }}">
+<article class="material{% if m.image and m.image != "" %} pictured{% endif %}" data-for="{{ m.for | join: ' ' }}">
+  {% if m.image and m.image != "" %}<img src="{{ m.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  <div>
   <header>
     <h2>{{ m.title }}</h2>
     <p>Replaces <b>{{ m.replaces }}</b></p>
@@ -27,6 +29,7 @@ built_in: true
       <dt>Ask the seller</dt><dd>{{ m.ask }}</dd>
     </dl>
     <p class="fine">{% if m.sources.size == 1 %}Source{% else %}Sources{% endif %}: {% for s in m.sources %}<a href="{{ s.link }}">{{ s.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  </div>
   </div>
 </article>
 {% endfor %}
