@@ -1,28 +1,19 @@
-# ---------------------------------------------------------------
-# SITE SETTINGS. Change the text between the quote marks.
-# Leave a setting as "" if you don't want it shown.
-# ---------------------------------------------------------------
+# Machinery for the website. You shouldn't need to change this file.
+# Everyday settings (email, social links, colour) are in _data/settings.yml.
 title: "ArchiLearn"
 description: "Practical guidance for building with less river sand, less waste and better materials in India."
-
-contact_email: ""     # e.g. "hello@example.com"
-contact_form: ""      # e.g. a Google Form link
-instagram: ""         # full link, starting with https://
-linkedin: ""          # full link, starting with https://
-founder: ""           # your name, if you want it on the About page
-
-# ---------------------------------------------------------------
-# MACHINERY. You shouldn't need to change anything below.
-# ---------------------------------------------------------------
 timezone: Asia/Kolkata
 future: true
 permalink: /articles/:title/
 collections:
-  materials:
-    output: false
+  materials: { output: false }
+  news: { output: false }
+  extra: { output: true, permalink: "/:name/" }
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "", type: extra }
+    values: { layout: page }
   - scope: { path: "", type: pages }
     values: { layout: page }
 plugins:
@@ -31,3 +22,4 @@ plugins:
   - jekyll-sitemap
 exclude:
   - README.md
+  - CLAUDE.md

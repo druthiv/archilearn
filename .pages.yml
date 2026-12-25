@@ -1,0 +1,117 @@
+# Tells Pages CMS (app.pagescms.org) which parts of the site can be edited.
+settings:
+  content:
+    merge: true
+media:
+  input: assets/images
+  output: /assets/images
+  rename: safe
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: _data/home.yml
+    fields:
+      - { name: headline, label: Headline, type: string, required: true }
+      - { name: intro, label: Introduction, type: rich-text }
+      - { name: photo, label: Photo or logo, type: image, description: Optional. Appears to the right of the introduction. }
+      - { name: photo_caption, label: What the photo shows, type: string }
+      - { name: show_river, label: Show the river picture, type: boolean }
+      - { name: show_news, label: Show news, type: boolean }
+      - { name: show_articles, label: Show latest articles, type: boolean }
+      - { name: show_materials, label: Show materials list, type: boolean }
+  - name: articles
+    label: Articles
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date, published]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: summary, label: One-sentence summary, type: text, required: true }
+      - { name: cover, label: Main photo, type: image }
+      - { name: published, label: Show on the website, type: boolean, default: true }
+      - { name: body, label: Article, type: rich-text }
+  - name: news
+    label: News
+    type: collection
+    path: _news
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.md'
+    view:
+      fields: [date]
+      primary: date
+      default: { sort: date, order: desc }
+    fields:
+      - { name: date, label: Date, type: date, required: true }
+      - { name: body, label: News in one or two sentences, type: rich-text }
+  - name: materials
+    label: Materials
+    type: collection
+    path: _materials
+    filename: '{primary}.md'
+    view:
+      fields: [title, order]
+      primary: title
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Name, type: string, required: true }
+      - { name: order, label: Position in the list, type: number, required: true }
+      - name: for
+        label: Used for
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: concrete, label: Concrete }
+            - { value: walls, label: Walls }
+            - { value: plaster, label: Plaster and mortar }
+      - { name: replaces, label: Replaces, type: string, required: true }
+      - { name: body, label: What it is, type: rich-text }
+      - { name: good_for, label: Good for, type: text, required: true }
+      - { name: watch_out, label: Watch out, type: text, required: true }
+      - { name: ask, label: Ask the seller, type: text, required: true }
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: link, label: Link, type: string }
+  - name: about
+    label: About page
+    type: file
+    path: about.md
+    fields: &page
+      - { name: title, label: Title, type: string, required: true }
+      - { name: intro, label: Line under the title, type: text }
+      - { name: body, label: Page text, type: rich-text }
+  - name: contact
+    label: Contact page
+    type: file
+    path: contact.md
+    fields: *page
+  - name: extra
+    label: Extra pages
+    type: collection
+    path: _extra
+    filename: '{primary}.md'
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: intro, label: Line under the title, type: text }
+      - { name: in_menu, label: Show in the top menu, type: boolean, default: true }
+      - { name: body, label: Page text, type: rich-text }
+  - name: settings
+    label: Contact details and colour
+    type: file
+    path: _data/settings.yml
+    fields:
+      - { name: contact_email, label: Contact email, type: string, description: Anyone can see this. Use an address made for ArchiLearn. }
+      - { name: contact_form, label: Contact form link, type: string, description: For example a Google Form. }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: linkedin, label: LinkedIn link, type: string }
+      - { name: accent, label: Colour of links and buttons, type: color }

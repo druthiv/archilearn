@@ -1,5 +1,6 @@
 ---
 title: "What sand mining does to a river"
+date: 2026-12-25
 summary: "Take the sand from a riverbed and the damage reaches wells, bridges and farms."
 ---
 
@@ -19,4 +20,4 @@ Nobody knows exactly, because illegal mining isn't recorded. Tamil Nadu gives a 
 
 Demand is high, checks are weak and river sand is familiar. Builders will keep buying it until the alternatives are just as easy to find and trust.
 
-That part can change. Our [materials guide]({{ '/materials/' | relative_url }}) is a place to start.
+That part can change. Our [materials guide](/materials/) is a place to start.

@@ -45,3 +45,16 @@
   buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.for); }); });
   show(new URLSearchParams(location.search).get('for') || 'all');
 })();
+
+// Light and dark button
+(function () {
+  var button = document.getElementById('theme');
+  if (!button) return;
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+})();

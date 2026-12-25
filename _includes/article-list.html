@@ -1,11 +1,8 @@
-<ul class="articles">
+<table class="rows">
 {% for post in include.posts limit: include.limit %}
-  <li>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b %Y" }}</time>
-    <div>
-      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p>{{ post.summary }}</p>
-    </div>
-  </li>
+  <tr>
+    <th scope="row"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %d, %Y" }}</time></th>
+    <td><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if include.summary %}<br>{{ post.summary }}{% endif %}</td>
+  </tr>
 {% endfor %}
-</ul>
+</table>

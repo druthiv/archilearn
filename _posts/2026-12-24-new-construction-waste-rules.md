@@ -1,5 +1,6 @@
 ---
 title: "India's new construction waste rules, in plain words"
+date: 2026-12-24
 summary: "Since April 2026, large projects must recycle their rubble and use recycled material."
 ---
 

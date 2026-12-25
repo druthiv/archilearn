@@ -4,10 +4,13 @@
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav aria-label="Main">
       {% assign here = page.url %}
-      <a href="{{ '/materials/' | relative_url }}"{% if here == '/materials/' %} aria-current="page"{% endif %}>Materials</a>
-      <a href="{{ '/articles/' | relative_url }}"{% if here contains '/articles/' %} aria-current="page"{% endif %}>Articles</a>
-      <a href="{{ '/about/' | relative_url }}"{% if here == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="{{ '/contact/' | relative_url }}"{% if here == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      <a href="{{ '/' | relative_url }}"{% if here == '/' or here == '/index.html' %} aria-current="page"{% endif %}>home</a>
+      <a href="{{ '/materials/' | relative_url }}"{% if here == '/materials/' %} aria-current="page"{% endif %}>materials</a>
+      <a href="{{ '/articles/' | relative_url }}"{% if here contains '/articles/' %} aria-current="page"{% endif %}>articles</a>
+      {% for p in site.extra %}{% if p.in_menu %}<a href="{{ p.url | relative_url }}"{% if here == p.url %} aria-current="page"{% endif %}>{{ p.title | downcase }}</a>
+      {% endif %}{% endfor %}<a href="{{ '/about/' | relative_url }}"{% if here == '/about/' %} aria-current="page"{% endif %}>about</a>
+      <a href="{{ '/contact/' | relative_url }}"{% if here == '/contact/' %} aria-current="page"{% endif %}>contact</a>
+      <button type="button" id="theme" aria-label="Switch between light and dark" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
     </nav>
   </div>
 </header>

@@ -1,170 +1,81 @@
 # ArchiLearn website: how to run it yourself
 
-This guide covers putting the site online, connecting a domain, and updating it. Everything happens in your web browser. You don't need Claude, any paid software or any coding.
+- **Your website:** https://druthiv.github.io/archilearn/
+- **Your files:** https://github.com/druthiv/archilearn
+- **Your editor:** https://app.pagescms.org
 
-Visitors won't see this page on the website. It lives here so you can always find it.
+Visitors won't see this page on the website.
 
-**Contents**
+## How it works
 
-1. [How it works](#1-how-it-works)
-2. [Put it online](#2-put-it-online)
-3. [Fill in your details](#3-fill-in-your-details)
-4. [Update the site](#4-update-the-site)
-5. [Add your own domain](#5-add-your-own-domain)
-6. [Fix problems](#6-fix-problems)
-7. [Keep it running for years](#7-keep-it-running-for-years)
+1. You change something in the editor and click **Save**.
+2. The editor saves it to GitHub, where all your files live.
+3. GitHub rebuilds the website. The change is live in a few minutes.
 
----
+## Open the editor
 
-## 1. How it works
+**The first time**
 
-- **Your content** is a set of text files in this folder.
-- **GitHub** stores the files and remembers every version.
-- **GitHub Pages** is GitHub's free website service. When you save a change, a tool called Jekyll turns the text files into web pages and puts them online.
+1. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with **GitHub**.
+2. When it asks to install its GitHub App, choose **Only select repositories**, pick **archilearn**, and approve.
+3. Open **archilearn**.
 
-You edit a text file, click **Commit changes** ("commit" is GitHub's word for save), and the site updates in a few minutes.
+After that, just sign in and open the project.
 
-## 2. Put it online
+## What each menu item changes
 
-You need a free GitHub account. Use a personal email address, not a university one you may lose.
-
-**Make a home for the files**
-
-1. Sign in at [github.com](https://github.com).
-2. Click the **+** at the top right, then **New repository**. A repository is a project folder.
-3. Name it `archilearn`.
-4. Choose **Public**. Free accounts can only publish a website from a public repository.
-5. Leave everything else as it is and click **Create repository**.
-
-**Upload the files**
-
-6. On your computer, unzip the website file. Open the folder so you can see `_config.yml`, `_posts`, `assets` and the rest.
-7. On the new repository's page, click **uploading an existing file**.
-8. Select everything *inside* the folder and drag it onto the page. Don't drag the outer folder itself, because `_config.yml` must be at the top level.
-9. Wait for every file to finish, then click **Commit changes**.
-
-**Switch the website on**
-
-10. Click **Settings** in the repository's top menu, then **Pages** on the left.
-11. Under **Source**, choose **Deploy from a branch**.
-12. Under **Branch**, choose **main** and **/ (root)**, then click **Save**.
-13. Wait a few minutes and refresh. Your address appears at the top of that page:
-
-    `https://YOUR-USERNAME.github.io/archilearn/`
-
-The site is now live.
-
-> Public means anyone can read these files, including old versions. Never put passwords, private phone numbers or unpublished plans here.
-
-## 3. Fill in your details
-
-1. Click the file `_config.yml`.
-2. Click the **pencil icon** at the top right.
-3. Type between the quote marks, for example `contact_email: "hello@example.com"`.
-4. Click **Commit changes**, then **Commit changes** again.
-
-| Setting | What it does |
+| In the editor | What it changes |
 |---|---|
-| `contact_email` | Shows on the Contact page. Use an address made for ArchiLearn, as spam is likely. |
-| `contact_form` | A link to a Google Form, if you'd rather not show an email address |
-| `instagram`, `linkedin` | Adds links at the bottom of every page |
-| `founder` | Adds a "Who we are" section to the About page |
+| Home page | Headline, introduction, photo or logo, and which sections show |
+| Articles | Add, edit, hide or delete articles |
+| News | The short dated updates on the home page |
+| Materials | The entries in the materials guide |
+| About page, Contact page | The text on those pages |
+| Extra pages | Add a new page. It joins the top menu by itself. |
+| Contact details and colour | Email, social links, and the colour of links and buttons |
+| Media | Your photos |
 
-Until you add an email or a form, the Contact page says your details are coming soon.
+## Common jobs
 
-## 4. Update the site
+**Write an article**
 
-### Which file is which
+1. Click **Articles**, then **New entry**.
+2. Fill in the headline, date and summary. Add a photo if you have one.
+3. Write the article. The toolbar does headings, bold, links and pictures.
+4. Turn off **Show on the website** if it isn't ready.
+5. Click **Save**.
 
-| To change | Open |
-|---|---|
-| Site name, contact details, social links | `_config.yml` |
-| Articles | `_posts` folder |
-| Materials in the guide | `_materials` folder |
-| About page | `about.md` |
-| Contact page | `contact.md` |
-| Home page | `index.html` (change only the words between the `<` `>` tags) |
-| Colours | The list at the top of `assets/style.css` |
-| Photos | `assets/images` folder |
+**Add a page:** click **Extra pages**, then **New entry**.
 
-To edit any of them: open the file, click the pencil, make the change, click **Commit changes**.
+**Change the colour:** click **Contact details and colour**. Pick a fairly dark colour so links stay readable.
 
-### Write a new article
+**Link to one of your own pages:** use `/materials/`, `/articles/`, `/about/` or `/contact/` as the link.
 
-1. Open `_drafts`, then `copy-me-new-article.md`. Click the **pencil** and copy all the text. Then leave the page without saving.
-2. Go back to the main page and open the `_posts` folder.
-3. Click **Add file**, then **Create new file**.
-4. Name it with the date first, then the title, with hyphens instead of spaces:
+**Photos:** shrink them to under 500 KB first. [squoosh.app](https://squoosh.app) does this free. Only use photos you took or have permission to use.
 
-   `2027-01-15-visiting-a-recycling-plant.md`
+## Change the design
 
-5. Paste the text and replace it with your own. Keep the two `---` lines and the quote marks around the title and summary.
-6. Click **Commit changes**.
+The editor handles content and colour. For layout changes, such as a new section or a different home page, ask Claude:
 
-It appears on the Articles page and the home page by itself.
+1. Go to [claude.ai/code](https://claude.ai/code) and connect GitHub when it asks.
+2. Choose the **archilearn** repository.
+3. Say what you want in plain words, for example "add a photo gallery to the home page".
+4. When Claude finishes, click **Create PR**. This is a proposed change; nothing is live yet.
+5. Open it on GitHub and click **Merge pull request**, then **Confirm merge**. Now it goes live.
 
-### Formatting
+This part needs a paid Claude plan. Everything else on this page doesn't.
 
-| Type this | To get |
-|---|---|
-| `## Heading` | A heading |
-| `**bold**` | **bold** |
-| `[the words](https://example.com)` | A link |
-| `- item` | A bullet point |
-| An empty line | A new paragraph |
+## Undo a mistake
 
-### Add a photo to an article
-
-1. Shrink the photo first. Under 500 KB keeps the site quick on mobile data. [squoosh.app](https://squoosh.app) does this free.
-2. Give it a simple name with no spaces, such as `riverbank.jpg`.
-3. Open `assets`, then `images`. Click **Add file**, then **Upload files**, and commit.
-4. Put this line in your article, with your own file name and description:
-
-   ```
-   ![Trucks parked on a dry riverbank]({{ '/assets/images/riverbank.jpg' | relative_url }})
-   ```
-
-Only use photos you took or have permission to use.
-
-### Add a material
-
-1. Open any file in `_materials`, click the **pencil**, copy the text and leave without saving.
-2. In `_materials`, click **Add file**, then **Create new file**. Name it something like `bamboo.md`.
-3. Paste and rewrite. `order` sets its position in the list. `for` decides which filters show it, using `concrete`, `walls` or `plaster`.
-
-If a line of text contains a colon followed by a space, put quote marks around the whole line's text.
-
-### Delete something
-
-Open the file, click the **...** menu at the top right, choose **Delete file** and commit.
-
-### Undo a mistake
-
-Every version is kept.
-
-1. Open the file and click **History**.
+1. In the repository on GitHub, open the file and click **History**.
 2. Click the version you want, then find **View file** in its **...** menu.
-3. Copy the old text, go back to the current file, and paste it over the new text.
+3. Copy the old text, go back to the current file, click the pencil, paste, and click **Commit changes**.
 
-## 5. Add your own domain
+## Add your own domain later
 
-This is optional. The free address keeps working without it.
-
-**Buy it**
-
-1. Create a free account at [cloudflare.com](https://www.cloudflare.com) and look for **Domain Registration**. Any other registrar is fine too.
-2. Search for the name you want. Compare the **renewal** price as well as the first-year price, because some sellers start cheap and then raise it.
-3. Buy it in your own name and turn on **auto-renew**.
-
-**Tell GitHub about it**
-
-4. In your repository, go to **Settings**, then **Pages**.
-5. Type your domain under **Custom domain** and click **Save**. Do this before the next part.
-
-**Point the domain at GitHub**
-
-6. In Cloudflare, open your domain, then **DNS**, then **Records**.
-7. Add these five records. Set each one to **DNS only** (grey cloud).
+1. Buy the name at [Cloudflare](https://www.cloudflare.com) or any other registrar. Compare the **renewal** price as well as the first-year price, and turn on auto-renew.
+2. On GitHub, open the repository's **Settings**, then **Pages**. Type the domain under **Custom domain** and click **Save**.
+3. In Cloudflare, open the domain's **DNS** records and add these. Set each one to **DNS only**.
 
 | Type | Name | Points to |
 |---|---|---|
@@ -172,38 +83,24 @@ This is optional. The free address keeps working without it.
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `YOUR-USERNAME.github.io` |
+| CNAME | `www` | `druthiv.github.io` |
 
-8. Wait. It can take up to 24 hours.
-9. Back in GitHub's **Pages** settings, tick **Enforce HTTPS** once it lets you. This gives visitors the padlock.
+4. Wait up to 24 hours. Then tick **Enforce HTTPS** in GitHub's Pages settings.
 
-If these numbers ever stop working, check [GitHub's current list](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+If these numbers stop working, check [GitHub's current list](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-## 6. Fix problems
+## Fix problems
 
-**My change isn't showing.** Wait five minutes, then refresh with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+- **My change isn't showing.** Wait five minutes, then refresh with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
+- **Still nothing.** Open the **Actions** tab on GitHub. A red cross means the last change couldn't be read. The old version stays online. Undo the last change.
 
-**It still isn't showing.** Click the **Actions** tab. A green tick means the site was updated. A red cross means it couldn't read a file. Your old version stays online, so nothing is lost. The usual causes are:
+## Keep it running for years
 
-- a missing quote mark, or a missing `---` line at the top of a file
-- an article name that doesn't start with a date like `2027-01-15-`
-- a quote mark `"` inside a title that already has quote marks around it
+- **Protect your GitHub account.** Turn on two-factor authentication and save the recovery codes. Use a personal email, not a university one.
+- **Back up twice a year.** On the repository page, click **Code**, then **Download ZIP**.
+- **If the editor ever closes down,** your website isn't affected. You can edit the same files on GitHub: open one, click the pencil, and click **Commit changes**. Articles are in `_posts`, materials in `_materials`, news in `_news`, and settings in `_data`.
+- **Recheck the facts yearly.** Rules, standards and links will change.
+- **Keep private things out.** The repository is public, including old versions and hidden articles.
+- **If ArchiLearn starts selling online,** move to another host such as Cloudflare Pages. GitHub Pages isn't meant for online shops. Cloudflare has [a guide for moving a site like this](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/).
 
-If you can't find it, undo your last change.
-
-**The page has no colours or pictures.** The `assets` folder didn't upload. Upload it again.
-
-**I see a 404 page.** Check that `_config.yml` and `index.html` are at the top level of the repository, not inside another folder.
-
-## 7. Keep it running for years
-
-- **Protect your GitHub account.** Turn on two-factor authentication under **Settings**, then **Password and authentication**. Save the recovery codes somewhere safe.
-- **Renew the domain**, if you buy one. Keep the payment card and email address up to date.
-- **Back up twice a year.** On the repository's main page, click **Code**, then **Download ZIP**.
-- **Recheck the facts yearly.** Rules, standards and links in the materials guide will change.
-
-**If ArchiLearn starts selling online**, move to another host. GitHub Pages isn't meant for online shops or businesses that mainly take payments. Cloudflare Pages is a free option, and it has [a guide for moving a site like this one](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/). Your content and domain move with you.
-
-Never collect passwords or payment details through this site.
-
-The fonts, Anek Latin and Mukta, are free to use and are stored in `assets/fonts` with their licences.
+The layout follows the style of [al-folio](https://github.com/alshedivat/al-folio), an open source theme for academics. The fonts, Inter and Fraunces, are free to use; their licences are in `assets/fonts`.

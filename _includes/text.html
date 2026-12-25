@@ -1,0 +1,4 @@
+{%- assign root = '/' | relative_url -%}
+{%- capture src -%}src="{{ root }}{%- endcapture -%}
+{%- capture href -%}href="{{ root }}{%- endcapture -%}
+{{ include.html | replace: 'src="/', src | replace: 'href="/', href }}

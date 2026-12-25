@@ -2,7 +2,7 @@
 title: Materials guide
 intro: What each material replaces, where it works, and what to check before you buy.
 permalink: /materials/
-wide: true
+built_in: true
 ---
 <div class="filter" role="group" aria-label="Show materials for" hidden>
   <button type="button" data-for="all" aria-pressed="true">All</button>
@@ -20,7 +20,7 @@ wide: true
     <p>Replaces <b>{{ m.replaces }}</b></p>
   </header>
   <div class="body">
-    {{ m.content | markdownify }}
+    {% assign t = m.content | markdownify %}{% include text.html html=t %}
     <dl>
       <dt>Good for</dt><dd>{{ m.good_for }}</dd>
       <dt>Watch out</dt><dd>{{ m.watch_out }}</dd>
