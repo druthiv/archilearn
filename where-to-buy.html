@@ -26,13 +26,13 @@ built_in: true
       <dt>Sells</dt><dd>{% for x in s.sells %}{% case x %}{% when 'm-sand' %}M-sand and P-sand{% when 'recycled' %}Recycled aggregate{% when 'fly-ash' %}Fly ash bricks{% when 'aac' %}AAC blocks{% when 'earth' %}Earth blocks{% endcase %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
       {% if s.phone and s.phone != "" %}<dt>Phone</dt><dd><a href="tel:{{ s.phone | remove: ' ' | remove: '-' }}">{{ s.phone }}</a></dd>{% endif %}
       {% if s.website contains "http" %}<dt>Website</dt><dd><a href="{{ s.website }}" rel="nofollow">{{ s.website | remove: 'https://' | remove: 'http://' }}</a></dd>{% endif %}
-      <dt>Test report</dt><dd>{% if s.test_report %}Seen by ArchiLearn{% else %}Not seen yet, so ask for one{% endif %}</dd>
+      <dt>Test report</dt><dd>{% if s.test_report %}Seen by SandWise{% else %}Not seen yet, so ask for one{% endif %}</dd>
       <dt>Last checked</dt><dd>{{ s.checked | date: "%-d %B %Y" }}</dd>
     </dl>
   </div>
 </article>
 {% endfor %}
-<p class="notice">A listing isn't a guarantee of quality. ArchiLearn doesn't sell these materials or take orders. Contact the supplier directly.</p>
+<p class="notice">A listing isn't a guarantee of quality. SandWise doesn't sell these materials or take orders. Contact the supplier directly.</p>
 {% else %}
 <p>We're still checking suppliers, so there are none listed yet. If you sell one of these materials, or know someone who does, <a href="{{ '/contact/' | relative_url }}">tell us</a>.</p>
 {% endif %}

@@ -1,4 +1,4 @@
-# ArchiLearn website
+# SandWise website
 
 Jekyll site published by GitHub Pages from the `main` branch. The owner is not a programmer: explain changes in plain words.
 

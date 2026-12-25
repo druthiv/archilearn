@@ -217,7 +217,7 @@ content:
     type: file
     path: _data/settings.yml
     fields:
-      - { name: contact_email, label: Contact email, type: string, description: Anyone can see this. Use an address made for ArchiLearn. }
+      - { name: contact_email, label: Contact email, type: string, description: Anyone can see this. Use an address made for SandWise. }
       - { name: contact_form, label: Contact form link, type: string, description: For example a Google Form. }
       - { name: instagram, label: Instagram link, type: string }
       - { name: linkedin, label: LinkedIn link, type: string }

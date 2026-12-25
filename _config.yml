@@ -1,6 +1,6 @@
 # Machinery for the website. You shouldn't need to change this file.
 # Everyday settings (email, social links, colour) are in _data/settings.yml.
-title: "ArchiLearn"
+title: "SandWise"
 description: "Practical guidance for building with less river sand, less waste and better materials in India."
 timezone: Asia/Kolkata
 future: true

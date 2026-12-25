@@ -1,4 +1,6 @@
-# ArchiLearn website: how to run it yourself
+# SandWise website: how to run it yourself
+
+The project was first called ArchiLearn, so the web address and repository still say `archilearn`. Do not rename the repository, because that breaks the current link.
 
 - **Your website:** https://druthiv.github.io/archilearn/
 - **Your files:** https://github.com/druthiv/archilearn
@@ -109,6 +111,6 @@ If these numbers stop working, check [GitHub's current list](https://docs.github
 - **If the editor ever closes down,** your website isn't affected. You can edit the same files on GitHub: open one, click the pencil, and click **Commit changes**. Articles are in `_posts`, materials in `_materials`, news in `_news`, suppliers in `_suppliers`, and settings in `_data`.
 - **Recheck the facts yearly.** Rules, standards and links will change.
 - **Keep private things out.** The repository is public, including old versions and hidden articles.
-- **If ArchiLearn starts selling online,** move to another host such as Cloudflare Pages. GitHub Pages isn't meant for online shops. Cloudflare has [a guide for moving a site like this](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/).
+- **If SandWise starts selling online,** move to another host such as Cloudflare Pages. GitHub Pages isn't meant for online shops. Cloudflare has [a guide for moving a site like this](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/).
 
 The material pictures were made for this site. The fonts are free to use; their licences are in `assets/fonts`.
