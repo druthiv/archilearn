@@ -1,0 +1,106 @@
+/* Colours: change them here and the whole site follows. */
+:root{
+  --mist:#f1f6f3; --white:#fff; --ink:#17332d; --soft:#4a625c; --line:#c9d8d1;
+  --deep:#123b38; --river:#1d6871; --sand:#dcb867; --leaf:#557a2e; --sky:#e3efec;
+  --display:"Anek Latin","Noto Sans",system-ui,sans-serif;
+  --text:"Mukta","Noto Sans",system-ui,sans-serif;
+}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Mukta";src:url(fonts/mukta-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mukta";src:url(fonts/mukta-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Mukta";src:url(fonts/mukta-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.125rem/1.6 var(--text)}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-weight:700;font-stretch:88%;font-size:clamp(2.6rem,7vw,4.75rem);letter-spacing:-.015em}
+h2{font-weight:650;font-size:clamp(1.6rem,3.4vw,2.15rem)}
+h3{font-weight:600;font-size:1.35rem;line-height:1.2}
+a{color:var(--river);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+img{max-width:100%;height:auto}
+.fine{font-size:.95rem;color:var(--soft)}
+.skip{position:absolute;left:-99rem}
+.skip:focus{left:1rem;top:1rem;background:var(--white);padding:.5rem 1rem;z-index:2}
+
+.site-header .wrap{display:flex;flex-wrap:wrap;gap:.25rem 2rem;align-items:baseline;justify-content:space-between;padding-block:1.1rem}
+.site-header{background:var(--sky)}
+.brand{font:700 1.6rem/1 var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 1.35rem}
+nav a{color:var(--ink);text-decoration:none;padding-block:.4rem;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--sand)}
+nav a[aria-current]{border-color:var(--river)}
+
+.hero{background:var(--sky)}
+.hero-text{padding-block:clamp(1.75rem,3.5vw,2.75rem) 1rem}
+.hero-text p{max-width:36rem;margin:1.1rem 0 0;font-size:1.2rem}
+.button{display:inline-block;background:var(--deep);color:var(--white);text-decoration:none;font-weight:600;padding:.65rem 1.3rem;border-radius:4px}
+.button:hover{background:var(--river)}
+.river{overflow:hidden;line-height:0}
+.river svg{display:block;width:100%;height:auto;max-height:22rem;overflow:visible}
+#trees circle{fill:var(--leaf)}
+.river-control{position:relative;background:var(--deep);color:var(--white);padding-block:1.4rem 1.6rem}
+.river-control label{font:600 1.25rem/1.3 var(--display)}
+.river-control input{display:block;width:100%;height:2.75rem;margin:.2rem 0;accent-color:var(--sand);cursor:pointer}
+.river-control :focus-visible{outline-color:var(--sand)}
+.river-control p{margin:0;min-height:3.2em;max-width:44rem}
+.river-control .fine{min-height:0;color:#b9d0cb}
+
+.block{padding-block:clamp(3rem,7vw,5rem)}
+.jobs{list-style:none;padding:0;margin:1.5rem 0 0;border-top:1px solid var(--line)}
+.jobs a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.2rem 2rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.jobs strong{font:600 clamp(1.5rem,3.5vw,2.1rem)/1.15 var(--display);color:var(--river)}
+.jobs a:hover strong{text-decoration:underline;text-decoration-thickness:3px}
+.why{background:var(--sand)}
+.why .wrap{padding-block:clamp(2.5rem,6vw,4rem)}
+.why p{margin:0;font:600 clamp(1.6rem,4vw,2.6rem)/1.2 var(--display);max-width:24em}
+.why .fine{font:400 1rem/1.5 var(--text);margin-top:.9rem}
+.why .fine,.why a{color:var(--ink)}
+
+.articles{list-style:none;padding:0;margin:1.5rem 0}
+.articles li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.2rem 1.5rem;padding-block:1.1rem;border-top:1px solid var(--line)}
+.articles time{color:var(--soft)}
+.articles p{margin:.3rem 0 0;max-width:42rem}
+
+.page{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.page-head{margin-bottom:2.25rem;max-width:50rem}
+.page-head h1{font-size:clamp(2.3rem,5.5vw,3.6rem)}
+.lede{font-size:1.3rem;line-height:1.45;margin:.9rem 0 0;color:var(--soft)}
+.date{margin:.8rem 0 0;color:var(--soft)}
+.prose{max-width:40rem}
+.prose h2{margin:2.4rem 0 .7rem}
+.prose p{margin:0 0 1.1rem}
+.prose li{margin-bottom:.5rem}
+.prose table{border-collapse:collapse;width:100%;margin:0 0 1.4rem}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--line)}
+.back{margin-top:2.5rem}
+
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filter[hidden]{display:none}
+.filter button{font:600 1.05rem/1 var(--text);color:var(--ink);background:none;border:2px solid var(--river);border-radius:4px;padding:.75rem 1rem;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--river);color:var(--white)}
+.material{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.75rem 3rem;border-top:2px solid var(--ink);padding-block:1.75rem 2.25rem}
+.material[hidden]{display:none}
+.material header p{margin:.6rem 0 0}
+.material header b{background:linear-gradient(var(--sand),var(--sand)) 0 100%/100% .35em no-repeat;font-weight:600}
+.body>p:first-child{margin-top:0}
+.body dl{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.6rem 1rem;margin:1.2rem 0}
+.body dt{font-weight:700}
+.body dd{margin:0}
+.notice{border-left:6px solid var(--sand);padding:.2rem 0 .2rem 1.1rem;max-width:44rem;margin:1rem 0 0}
+
+.site-footer{background:var(--deep);color:var(--white)}
+.site-footer .wrap{padding-block:2.5rem}
+.site-footer p{margin:0 0 1rem;max-width:44rem}
+.site-footer a{color:var(--white);margin-right:1.2rem}
+.site-footer .fine{color:#b9d0cb;margin:0}
+
+@media (max-width:40rem){
+  .jobs a,.articles li,.material{grid-template-columns:1fr}
+  .body dl{grid-template-columns:1fr;gap:.1rem}
+  .body dd{margin-bottom:.7rem}
+  .river-control p{min-height:5em}
+}

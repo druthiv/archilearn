@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>{{ site.title }}</strong><br>{{ site.description }}</p>
+    <p class="links">
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      {% if site.instagram != "" %}<a href="{{ site.instagram }}">Instagram</a>{% endif %}
+      {% if site.linkedin != "" %}<a href="{{ site.linkedin }}">LinkedIn</a>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+    </p>
+    <p class="fine">General information, not engineering advice. Ask a qualified engineer before changing a structural material. Last updated {{ site.time | date: "%-d %B %Y" }}.</p>
+  </div>
+</footer>

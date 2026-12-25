@@ -1,0 +1,35 @@
+---
+title: Materials guide
+intro: What each material replaces, where it works, and what to check before you buy.
+permalink: /materials/
+wide: true
+---
+<div class="filter" role="group" aria-label="Show materials for" hidden>
+  <button type="button" data-for="all" aria-pressed="true">All</button>
+  <button type="button" data-for="concrete" aria-pressed="false">Concrete</button>
+  <button type="button" data-for="walls" aria-pressed="false">Walls</button>
+  <button type="button" data-for="plaster" aria-pressed="false">Plaster and mortar</button>
+</div>
+
+<div class="materials">
+{% assign items = site.materials | sort: "order" %}
+{% for m in items %}
+<article class="material" data-for="{{ m.for | join: ' ' }}">
+  <header>
+    <h2>{{ m.title }}</h2>
+    <p>Replaces <b>{{ m.replaces }}</b></p>
+  </header>
+  <div class="body">
+    {{ m.content | markdownify }}
+    <dl>
+      <dt>Good for</dt><dd>{{ m.good_for }}</dd>
+      <dt>Watch out</dt><dd>{{ m.watch_out }}</dd>
+      <dt>Ask the seller</dt><dd>{{ m.ask }}</dd>
+    </dl>
+    <p class="fine">{% if m.sources.size == 1 %}Source{% else %}Sources{% endif %}: {% for s in m.sources %}<a href="{{ s.link }}">{{ s.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+  </div>
+</article>
+{% endfor %}
+</div>
+
+<p class="notice">Standards and limits change. Before you use any of these in a structure, have a qualified engineer confirm the mix and the current Indian Standard.</p>
