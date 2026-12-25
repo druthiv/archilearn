@@ -1,7 +1,9 @@
 ---
-title: About ArchiLearn
-intro: We help people who build find a sustainable way to do it.
 permalink: /about/
+title: About ArchiLearn
+intro: >-
+  We help people who build find a sustainable way to do it! Feel free to suggest
+  changes.
 ---
 Construction shapes how India grows, and it also strips rivers of sand, fills land with rubble and uses a great deal of water. Better materials exist, but many workers, small builders and homeowners have never been shown them, or don't know where to get them.
 
