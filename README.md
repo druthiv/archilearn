@@ -1,9 +1,9 @@
 # SandWise website: how to run it yourself
 
-The project was first called ArchiLearn, so the web address and repository still say `archilearn`. Do not rename the repository, because that breaks the current link.
+The project was first called ArchiLearn. The repository was renamed to `sandwise` on 26 December 2026. Do not rename it again, because that breaks the website link.
 
-- **Your website:** https://druthiv.github.io/archilearn/
-- **Your files:** https://github.com/druthiv/archilearn
+- **Your website:** https://druthiv.github.io/sandwise/
+- **Your files:** https://github.com/druthiv/sandwise
 - **Your editor:** https://app.pagescms.org
 
 Visitors won't see this page on the website.
@@ -19,8 +19,8 @@ Visitors won't see this page on the website.
 **The first time**
 
 1. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with **GitHub**.
-2. When it asks to install its GitHub App, choose **Only select repositories**, pick **archilearn**, and approve.
-3. Open **archilearn**.
+2. When it asks to install its GitHub App, choose **Only select repositories**, pick **sandwise**, and approve.
+3. Open **sandwise**.
 
 After that, just sign in and open the project.
 
@@ -66,7 +66,7 @@ After that, just sign in and open the project.
 The editor handles content, colours, fonts and section order. For anything else, such as a new kind of section, ask Claude:
 
 1. Go to [claude.ai/code](https://claude.ai/code) and connect GitHub when it asks.
-2. Choose the **archilearn** repository.
+2. Choose the **sandwise** repository.
 3. Say what you want in plain words, for example "add a photo gallery to the home page".
 4. When Claude finishes, click **Create PR**. This is a proposed change; nothing is live yet.
 5. Open it on GitHub and click **Merge pull request**, then **Confirm merge**. Now it goes live.
