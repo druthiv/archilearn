@@ -1,0 +1,48 @@
+---
+title: Where to buy
+intro: Suppliers of alternatives to river sand and fired clay bricks, and how to check one yourself.
+permalink: /where-to-buy/
+built_in: true
+---
+{% assign shops = site.suppliers | sort: "city" %}
+{% if shops.size > 0 %}
+<div class="filter" role="group" aria-label="Show suppliers of" hidden>
+  <button type="button" data-for="all" aria-pressed="true">All</button>
+  <button type="button" data-for="m-sand" aria-pressed="false">M-sand</button>
+  <button type="button" data-for="recycled" aria-pressed="false">Recycled aggregate</button>
+  <button type="button" data-for="fly-ash" aria-pressed="false">Fly ash bricks</button>
+  <button type="button" data-for="aac" aria-pressed="false">AAC blocks</button>
+  <button type="button" data-for="earth" aria-pressed="false">Earth blocks</button>
+</div>
+{% for s in shops %}
+<article class="material" data-for="{{ s.sells | join: ' ' }}">
+  <header>
+    <h2>{{ s.title }}</h2>
+    <p>{{ s.city }}</p>
+  </header>
+  <div class="body">
+    {% assign t = s.content | markdownify %}{% include text.html html=t %}
+    <dl>
+      <dt>Sells</dt><dd>{% for x in s.sells %}{% case x %}{% when 'm-sand' %}M-sand and P-sand{% when 'recycled' %}Recycled aggregate{% when 'fly-ash' %}Fly ash bricks{% when 'aac' %}AAC blocks{% when 'earth' %}Earth blocks{% endcase %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+      {% if s.phone and s.phone != "" %}<dt>Phone</dt><dd><a href="tel:{{ s.phone | remove: ' ' | remove: '-' }}">{{ s.phone }}</a></dd>{% endif %}
+      {% if s.website contains "http" %}<dt>Website</dt><dd><a href="{{ s.website }}" rel="nofollow">{{ s.website | remove: 'https://' | remove: 'http://' }}</a></dd>{% endif %}
+      <dt>Test report</dt><dd>{% if s.test_report %}Seen by ArchiLearn{% else %}Not seen yet, so ask for one{% endif %}</dd>
+      <dt>Last checked</dt><dd>{{ s.checked | date: "%B %-d, %Y" }}</dd>
+    </dl>
+  </div>
+</article>
+{% endfor %}
+<p class="notice">A listing isn't a guarantee of quality. ArchiLearn doesn't sell these materials or take orders. Contact the supplier directly.</p>
+{% else %}
+<p>We're still checking suppliers, so there are none listed yet. If you sell one of these materials, or know someone who does, <a href="{{ '/contact/' | relative_url }}">tell us</a>.</p>
+{% endif %}
+
+<div class="prose">
+<h2>Check a supplier before you buy</h2>
+<ol>
+  <li><strong>Ask for a recent test report</strong> against the Indian Standard named in our <a href="{{ '/materials/' | relative_url }}">materials guide</a>.</li>
+  <li><strong>Check any ISI mark.</strong> Look up the licence number in the free <a href="https://www.bis.gov.in/bis-apps/">BIS Care app</a>.</li>
+  <li><strong>Ask where the sand or stone comes from,</strong> and to see its transport permit.</li>
+  <li><strong>Buy a small amount first,</strong> and have your engineer approve it before you order more.</li>
+</ol>
+</div>

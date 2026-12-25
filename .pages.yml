@@ -16,10 +16,56 @@ content:
       - { name: intro, label: Introduction, type: rich-text }
       - { name: photo, label: Photo or logo, type: image, description: Optional. Appears to the right of the introduction. }
       - { name: photo_caption, label: What the photo shows, type: string }
-      - { name: show_river, label: Show the river picture, type: boolean }
-      - { name: show_news, label: Show news, type: boolean }
-      - { name: show_articles, label: Show latest articles, type: boolean }
-      - { name: show_materials, label: Show materials list, type: boolean }
+      - name: sections
+        label: Sections on the home page
+        description: Drag to change the order. Remove one to hide it, or add it back.
+        type: object
+        list:
+          collapsible: { collapsed: false, summary: '{section}' }
+        fields:
+          - name: section
+            label: Section
+            type: select
+            required: true
+            options:
+              values:
+                - { value: river, label: River picture }
+                - { value: news, label: News }
+                - { value: articles, label: Latest articles }
+                - { value: materials, label: Materials list }
+  - name: design
+    label: Design
+    type: file
+    path: _data/design.yml
+    fields:
+      - { name: background, label: Background colour, type: color, description: Very light colours work best. The text turns light or dark by itself. }
+      - { name: accent, label: Colour of links and buttons, type: color, description: Pick a strong colour that stands out from the background. }
+      - name: heading_font
+        label: Heading font
+        type: select
+        required: true
+        options:
+          values:
+            - { value: fraunces, label: 'Fraunces (classic, like now)' }
+            - { value: anek, label: Anek Latin (bold and modern) }
+            - { value: inter, label: Inter (plain and simple) }
+      - name: text_font
+        label: Text font
+        type: select
+        required: true
+        options:
+          values:
+            - { value: inter, label: Inter (like now) }
+            - { value: mukta, label: Mukta (softer and rounder) }
+      - name: text_size
+        label: Text size
+        type: select
+        required: true
+        options:
+          values:
+            - { value: small, label: Small }
+            - { value: normal, label: Normal }
+            - { value: large, label: Large }
   - name: articles
     label: Articles
     type: collection
@@ -82,6 +128,36 @@ content:
         fields:
           - { name: name, label: Name, type: string }
           - { name: link, label: Link, type: string }
+  - name: suppliers
+    label: Suppliers
+    type: collection
+    path: _suppliers
+    filename: '{primary}.md'
+    view:
+      fields: [title, city, published]
+      primary: title
+      default: { sort: title, order: asc }
+    fields:
+      - { name: title, label: Business name, type: string, required: true }
+      - { name: city, label: City or area, type: string, required: true }
+      - name: sells
+        label: What they sell
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - { value: m-sand, label: M-sand and P-sand }
+            - { value: recycled, label: Recycled aggregate }
+            - { value: fly-ash, label: Fly ash bricks }
+            - { value: aac, label: AAC blocks }
+            - { value: earth, label: Earth blocks }
+      - { name: phone, label: Phone, type: string }
+      - { name: website, label: Website, type: string, description: Start with https:// }
+      - { name: test_report, label: I have seen a recent test report, type: boolean, default: false }
+      - { name: checked, label: Date you last checked them, type: date, required: true }
+      - { name: published, label: Show on the website, type: boolean, default: false, description: Turn this on once you have checked them. }
+      - { name: body, label: Notes for buyers, type: rich-text }
   - name: about
     label: About page
     type: file
@@ -106,7 +182,7 @@ content:
       - { name: in_menu, label: Show in the top menu, type: boolean, default: true }
       - { name: body, label: Page text, type: rich-text }
   - name: settings
-    label: Contact details and colour
+    label: Contact details
     type: file
     path: _data/settings.yml
     fields:
@@ -114,4 +190,3 @@ content:
       - { name: contact_form, label: Contact form link, type: string, description: For example a Google Form. }
       - { name: instagram, label: Instagram link, type: string }
       - { name: linkedin, label: LinkedIn link, type: string }
-      - { name: accent, label: Colour of links and buttons, type: color }

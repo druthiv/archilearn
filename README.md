@@ -26,13 +26,15 @@ After that, just sign in and open the project.
 
 | In the editor | What it changes |
 |---|---|
-| Home page | Headline, introduction, photo or logo, and which sections show |
+| Home page | Headline, introduction, photo or logo, and the order of the sections |
+| Design | Background colour, link colour, fonts and text size |
 | Articles | Add, edit, hide or delete articles |
 | News | The short dated updates on the home page |
 | Materials | The entries in the materials guide |
 | About page, Contact page | The text on those pages |
 | Extra pages | Add a new page. It joins the top menu by itself. |
-| Contact details and colour | Email, social links, and the colour of links and buttons |
+| Suppliers | The businesses on the Where to buy page |
+| Contact details | Email and social links |
 | Media | Your photos |
 
 ## Common jobs
@@ -47,15 +49,19 @@ After that, just sign in and open the project.
 
 **Add a page:** click **Extra pages**, then **New entry**.
 
-**Change the colour:** click **Contact details and colour**. Pick a fairly dark colour so links stay readable.
+**Change colours or fonts:** click **Design**. Light backgrounds work best, with a strong colour for links.
 
-**Link to one of your own pages:** use `/materials/`, `/articles/`, `/about/` or `/contact/` as the link.
+**Reorder the home page:** click **Home page** and drag the items under **Sections on the home page**. Remove one to hide it.
+
+**Add a supplier:** click **Suppliers**, then **New entry**. It stays hidden until you turn on **Show on the website**. Check them first: ask for a recent test report, check any ISI licence in the BIS Care app, and ask where their sand or stone comes from. Get their permission before listing a personal phone number.
+
+**Link to one of your own pages:** use `/materials/`, `/where-to-buy/`, `/articles/`, `/about/` or `/contact/` as the link.
 
 **Photos:** shrink them to under 500 KB first. [squoosh.app](https://squoosh.app) does this free. Only use photos you took or have permission to use.
 
 ## Change the design
 
-The editor handles content and colour. For layout changes, such as a new section or a different home page, ask Claude:
+The editor handles content, colours, fonts and section order. For anything else, such as a new kind of section, ask Claude:
 
 1. Go to [claude.ai/code](https://claude.ai/code) and connect GitHub when it asks.
 2. Choose the **archilearn** repository.
@@ -98,9 +104,9 @@ If these numbers stop working, check [GitHub's current list](https://docs.github
 
 - **Protect your GitHub account.** Turn on two-factor authentication and save the recovery codes. Use a personal email, not a university one.
 - **Back up twice a year.** On the repository page, click **Code**, then **Download ZIP**.
-- **If the editor ever closes down,** your website isn't affected. You can edit the same files on GitHub: open one, click the pencil, and click **Commit changes**. Articles are in `_posts`, materials in `_materials`, news in `_news`, and settings in `_data`.
+- **If the editor ever closes down,** your website isn't affected. You can edit the same files on GitHub: open one, click the pencil, and click **Commit changes**. Articles are in `_posts`, materials in `_materials`, news in `_news`, suppliers in `_suppliers`, and settings in `_data`.
 - **Recheck the facts yearly.** Rules, standards and links will change.
 - **Keep private things out.** The repository is public, including old versions and hidden articles.
 - **If ArchiLearn starts selling online,** move to another host such as Cloudflare Pages. GitHub Pages isn't meant for online shops. Cloudflare has [a guide for moving a site like this](https://developers.cloudflare.com/pages/migrations/migrating-jekyll-from-github-pages/).
 
-The layout follows the style of [al-folio](https://github.com/alshedivat/al-folio), an open source theme for academics. The fonts, Inter and Fraunces, are free to use; their licences are in `assets/fonts`.
+The layout follows the style of [al-folio](https://github.com/alshedivat/al-folio), an open source theme for academics. The fonts are free to use; their licences are in `assets/fonts`.

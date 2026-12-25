@@ -5,7 +5,8 @@ intro: |-
   The world uses about [50 billion tonnes of sand and gravel a year](https://www.unep.org/en/news-and-stories/story/problem-our-dwindling-sand-reserves), and only water is used more. Too much of it is dug illegally from riverbeds. Move the slider to see what that does, then look through the [materials guide](/materials/) for what to use instead.
 photo: ""
 photo_caption: ""
-show_river: true
-show_news: true
-show_articles: true
-show_materials: true
+sections:
+  - section: river
+  - section: news
+  - section: articles
+  - section: materials

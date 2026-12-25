@@ -8,6 +8,7 @@ permalink: /articles/:title/
 collections:
   materials: { output: false }
   news: { output: false }
+  suppliers: { output: false }
   extra: { output: true, permalink: "/:name/" }
 defaults:
   - scope: { path: "", type: posts }

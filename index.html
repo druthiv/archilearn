@@ -9,9 +9,10 @@ layout: default
     {% assign intro = home.intro | markdownify %}{% include text.html html=intro %}
   </div>
 
-  {% if home.show_river %}{% include river.html %}{% endif %}
+  {% for s in home.sections %}
+  {% if s.section == "river" %}{% include river.html %}{% endif %}
 
-  {% if home.show_news and site.news.size > 0 %}
+  {% if s.section == "news" and site.news.size > 0 %}
   <h2>news</h2>
   <table class="rows">
   {% assign news = site.news | sort: "date" | reverse %}
@@ -21,12 +22,12 @@ layout: default
   </table>
   {% endif %}
 
-  {% if home.show_articles %}
+  {% if s.section == "articles" %}
   <h2><a href="{{ '/articles/' | relative_url }}">latest articles</a></h2>
   {% include article-list.html posts=site.posts limit=3 %}
   {% endif %}
 
-  {% if home.show_materials %}
+  {% if s.section == "materials" %}
   <h2><a href="{{ '/materials/' | relative_url }}">materials guide</a></h2>
   <table class="rows">
   {% assign items = site.materials | sort: "order" %}
@@ -35,4 +36,5 @@ layout: default
   {% endfor %}
   </table>
   {% endif %}
+  {% endfor %}
 </div>

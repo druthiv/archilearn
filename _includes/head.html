@@ -3,6 +3,6 @@
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<style>:root{--accent-pick:{{ site.data.settings.accent | default: '#2f6b3c' }}}</style>
+{% assign d = site.data.design %}<style>:root{--accent-pick:{{ d.accent | default: '#2f6b3c' }};--bg-pick:{{ d.background | default: '#f9faf6' }};--head:{% case d.heading_font %}{% when 'anek' %}"Anek Latin"{% when 'inter' %}Inter{% else %}Fraunces{% endcase %},"Noto Sans",sans-serif;--text:{% if d.text_font == 'mukta' %}Mukta{% else %}Inter{% endif %},"Noto Sans",system-ui,sans-serif;--size:{% case d.text_size %}{% when 'small' %}1rem{% when 'large' %}1.2rem{% else %}1.0625rem{% endcase %}}</style>
 {% seo %}
 {% feed_meta %}

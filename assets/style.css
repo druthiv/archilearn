@@ -1,16 +1,20 @@
-/* The accent colour is chosen in _data/settings.yml */
+/* Colours, fonts and text size are chosen in _data/design.yml */
 :root{
   color-scheme:light;
-  --bg:#f9faf6; --ink:#1c211d; --soft:#5a645c; --line:#dfe4dc; --accent:var(--accent-pick);
-  --head:"Fraunces","Source Serif Pro",Georgia,serif; --text:"Inter",-apple-system,system-ui,"Segoe UI",sans-serif;
+  --bg:var(--bg-pick); --ink:#1c211d; --accent:var(--accent-pick);
+  --soft:color-mix(in srgb,var(--ink) 74%,var(--bg)); --line:color-mix(in srgb,var(--ink) 14%,var(--bg));
 }
-:root[data-theme=dark]{color-scheme:dark;--bg:#171b18;--ink:#e6eae5;--soft:#a5afa7;--line:#333a35;--accent:color-mix(in srgb,var(--accent-pick) 45%,#dff0dc)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171b18;--ink:#e6eae5;--soft:#a5afa7;--line:#333a35;--accent:color-mix(in srgb,var(--accent-pick) 45%,#dff0dc)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171b18;--ink:#e6eae5;--accent:color-mix(in srgb,var(--accent-pick) 45%,#dff0dc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171b18;--ink:#e6eae5;--accent:color-mix(in srgb,var(--accent-pick) 45%,#dff0dc)}}
+@supports (color:oklch(from red l c h)){:root{--ink:oklch(from var(--bg) clamp(.24,(.62 - l)*1000,.93) .012 h)}}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mukta;src:url(fonts/mukta-600.woff2) format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:350 1.0625rem/1.65 var(--text);display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 var(--size)/1.65 var(--text);display:flex;flex-direction:column;min-height:100vh}
 main{flex:1}
 .wrap{width:min(100% - 2.5rem,56.25rem);margin-inline:auto}
 h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}
@@ -41,6 +45,7 @@ nav button[hidden]{display:none}
 .photo{float:right;width:min(30%,16rem);margin:.3rem 0 1rem 2rem}
 .photo figcaption{font-size:.9rem;color:var(--soft);margin-top:.4rem}
 .page>h2{margin:2.75rem 0 .75rem}
+.page>h2+.rows+.river-box,.page>.rows+.river-box{margin-top:2.75rem}
 
 .rows{width:100%;border-collapse:collapse}
 .rows th,.rows td{text-align:left;vertical-align:top;padding:.45rem 0}
